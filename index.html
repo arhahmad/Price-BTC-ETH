@@ -12,8 +12,8 @@
   --card: #161616;
   --card-hover: #1d1d1d;
   --pill: #111111;
-  --line: #363636;
-  --line2: #484848;
+  --line: #262626;
+  --line2: #363636;
   --text: #ffffff;
   --muted: #9c9c9c;
   --dim: #5f5f5f;
@@ -27,7 +27,7 @@
   --row-gap: 3px;
   --bar-h: 35px;
 }
-html{background:var(--bg);touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+html{background:var(--bg);touch-action:pan-x pan-y pinch-zoom;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
 *{box-sizing:border-box}
 
 /* Disable text selection, long-press callout and image/link dragging everywhere */
@@ -46,8 +46,9 @@ input,textarea{
 
 body{
   margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
   font:13.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:0 12px 96px;touch-action:pan-x pan-y;
+  padding:8px 12px 96px;touch-action:pan-x pan-y pinch-zoom;
   overscroll-behavior-y:none;
 }
 .wrap{max-width:800px;margin:0 auto}
@@ -55,12 +56,12 @@ body{
 .top{
   position:sticky;top:0;z-index:12;
   background:var(--bg);
-  margin:0 -12px;padding:4px 12px 5px;
+  margin:0 -12px;padding:6px 12px 5px;
 }
 header{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
   background:var(--card);border:1px solid var(--line2);
-  padding:5px 10px 5px 16px;border-radius:14px;box-shadow:none;
+  padding:8px 10px 8px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.6);
 }
 .title-wrap{display:flex;flex-direction:column;gap:1px;min-width:0}
 h1{margin:0;font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:#fff}
@@ -71,7 +72,7 @@ h1{margin:0;font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.01e
 button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
 
 .iconbtn{
-  width:34px;height:34px;padding:0;border-radius:12px;
+  width:38px;height:38px;padding:0;border-radius:12px;
   background:none;border:0;
   display:inline-flex;align-items:center;justify-content:center;
   -webkit-tap-highlight-color:transparent;
@@ -92,7 +93,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
   position:absolute;top:calc(100% - 4px);right:12px;
   width:max-content;padding:5px;
   background:var(--card);border:1px solid var(--line2);border-radius:15px;
-  box-shadow:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.9);
   z-index:20;
   opacity:0;pointer-events:none;
   transform:translateY(-6px) scale(.98);transform-origin:top right;
@@ -138,23 +139,28 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
   width:calc(100% - 24px);max-width:776px;margin:0 auto;
   z-index:15;
   display:flex;flex-direction:column;
-  height:33px;
+  height:var(--bar-h);
   background:#161616;
   border:1px solid var(--line2);border-radius:13px;
-  box-shadow:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.55);
   overflow:hidden;
   font-variant-numeric:tabular-nums;
 }
 .summary-mask{
   position:fixed;left:0;right:0;bottom:0;
-  height:43px;
+  height:50px;
   z-index:14;
   pointer-events:none;
-  background:var(--bg);
+  background:linear-gradient(
+    to top,
+    var(--bg) 0,
+    var(--bg) 92%,
+    rgba(0,0,0,0) 100%
+  );
 }
 .sum-row{
   display:grid;grid-template-columns:repeat(3,1fr);align-items:center;
-  height:31px;
+  height:33px;
   padding:0 6px;
 }
 .sum-row.two{grid-template-columns:repeat(2,1fr)}
@@ -176,7 +182,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
 .board-head{
   position:sticky;top:var(--hdr-h);z-index:5;
   background:var(--bg);
-  padding:0;margin-bottom:5px;
+  padding:0 0 5px;
 }
 .bh-in,.prow{
   display:grid;
@@ -185,11 +191,11 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
 }
 .bh-in{
   position:relative;overflow:hidden;
-  height:31px;min-height:31px;
+  height:var(--bar-h);min-height:var(--bar-h);
   padding:0 6px 0 11px;
   background:#161616;
   border:1px solid var(--line2);border-radius:13px;
-  box-shadow:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.55);
   color:#bdbdbd;font-weight:700;font-size:12px;line-height:1.2;
   text-transform:uppercase;letter-spacing:.09em;
 }
@@ -213,7 +219,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
   padding:0 6px 0 11px;margin-bottom:var(--row-gap);
   font-variant-numeric:tabular-nums;
   cursor:pointer;user-select:none;-webkit-user-select:none;
-  box-shadow:none;
+  box-shadow:0 3px 12px rgba(0,0,0,.45);
   transition:border-color .2s,transform .12s,background .2s;
 }
 .prow::before{
@@ -225,7 +231,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
 .prow:active{transform:scale(.99)}
 .prow.grp{margin-top:10px}
 .prow.flash{border-color:#fff;animation:flashRow 1.2s ease 2}
-@keyframes flashRow{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 2px #fff}}
+@keyframes flashRow{0%,100%{box-shadow:0 3px 12px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 2px #fff,0 3px 12px rgba(0,0,0,.45)}}
 .prow .px{color:var(--text);font-weight:500}
 .pnl{
   display:inline-block;min-width:54px;padding:1px 8px;border-radius:5px;
@@ -264,7 +270,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
   width:48px;height:48px;border-radius:15px;
   display:flex;align-items:center;justify-content:center;
   background:var(--pill);border:1px solid var(--line2);
-  box-shadow:none;
+  box-shadow:0 6px 20px rgba(0,0,0,.6);
   z-index:15;
   transition:transform .12s,border-color .2s;
   -webkit-tap-highlight-color:transparent;
@@ -283,7 +289,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
   height:var(--row-h);
   padding:0 12px 0 15px;
   cursor:pointer;user-select:none;-webkit-user-select:none;
-  transition:border-color .2s;box-shadow:none;
+  transition:border-color .2s;box-shadow:0 3px 12px rgba(0,0,0,.45);
 }
 .listrow::before{
   content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
@@ -332,10 +338,10 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
 .detail{
   background:#090909;border:1px solid var(--line2);border-top:0;
   border-radius:0 0 13px 13px;padding:0;overflow:hidden;
-  box-shadow:none;
+  box-shadow:0 4px 18px rgba(0,0,0,.5);
 }
 
-.detail .board-head{position:static;background:none;padding:0;margin-bottom:0}
+.detail .board-head{position:static;background:none;padding:0}
 .detail .bh-in{
   height:auto;min-height:30px;padding:4px 6px 4px 11px;
   border:0;border-bottom:1px solid var(--line2);border-radius:0;
@@ -354,6 +360,9 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
 .detail .prow:last-child{border-bottom:0}
 .detail .prow:hover{background:rgba(255,255,255,.025)}
 .detail .prow:active{transform:none}
+.detail,.detail .prow,.detail .prow *{
+  -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;
+}
 
 .detail .prow .lev{
   display:inline-block;justify-self:center;
@@ -369,7 +378,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
 
 .actions-mask{
   position:fixed;left:0;right:0;bottom:0;
-  height:76px;
+  height:70px;
   z-index:14;
   pointer-events:none;
   background:linear-gradient(
@@ -392,7 +401,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
   padding:8px;
   background:var(--card);
   border:1px solid var(--line2);border-radius:13px;
-  box-shadow:none;
+  box-shadow:0 4px 14px rgba(0,0,0,.55);
 }
 .list-pill{
   display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -424,7 +433,7 @@ button{font:inherit;cursor:pointer;border:0;color:var(--text);background:none}
   background:var(--card);
   border:1px solid var(--line2);border-radius:18px;
   padding:18px 16px 14px;
-  box-shadow:none;
+  box-shadow:0 18px 48px rgba(0,0,0,.85);
   animation:pop .16s ease;
 }
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
@@ -509,18 +518,18 @@ input:focus{border-color:var(--ring-hover)}
 .bk-hint{color:var(--dim);font-size:12px;line-height:1.5;text-align:center}
 
 .infobar{
-  position:absolute;top:4px;left:12px;right:12px;bottom:5px;
+  position:absolute;top:6px;left:12px;right:12px;bottom:5px;
   display:flex;flex-direction:column;justify-content:center;gap:4px;
   padding:0 16px;
   background:var(--card);border:1px solid var(--line2);border-radius:14px;
-  box-shadow:none;z-index:3;
+  box-shadow:0 6px 24px rgba(0,0,0,0.6);z-index:3;
   opacity:0;pointer-events:none;transform:translateY(-6px);
   transition:transform .22s ease,opacity .22s ease;
   cursor:pointer;
 }
 .infobar.show{opacity:1;pointer-events:auto;transform:none}
-.infobar.alert-long{border-color:rgba(8,153,129,.5);box-shadow:0 0 0 1px rgba(8,153,129,.15)}
-.infobar.alert-short{border-color:rgba(242,54,69,.5);box-shadow:0 0 0 1px rgba(242,54,69,.15)}
+.infobar.alert-long{border-color:rgba(8,153,129,.5);box-shadow:0 0 0 1px rgba(8,153,129,.15),0 6px 24px rgba(0,0,0,.6)}
+.infobar.alert-short{border-color:rgba(242,54,69,.5);box-shadow:0 0 0 1px rgba(242,54,69,.15),0 6px 24px rgba(0,0,0,.6)}
 .info-row1{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .info-row1 .name{flex:0 1 auto;min-width:0;padding:2px 15px 2px 11px;gap:9px}
 .infobar .name{cursor:pointer}
@@ -547,7 +556,7 @@ input:focus{border-color:var(--ring-hover)}
 .set-box{display:flex;flex-direction:column;gap:5px;padding-bottom:8px}
 .set-card{
   background:var(--card);border:1px solid var(--line2);border-radius:13px;
-  padding:11px 12px 11px 15px;box-shadow:none;
+  padding:11px 12px 11px 15px;box-shadow:0 3px 12px rgba(0,0,0,.45);
 }
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px}
 .set-txt{min-width:0}
@@ -602,7 +611,7 @@ input:focus{border-color:var(--ring-hover)}
   height:42px;padding:0 10px;border-radius:11px;
   background:var(--card);border:1px solid var(--line2);
   color:var(--text);font-weight:600;font-size:15px;
-  box-shadow:none;
+  box-shadow:0 3px 10px rgba(0,0,0,.45);
   transition:background .2s,transform .12s;
   -webkit-tap-highlight-color:transparent;
 }
@@ -618,7 +627,7 @@ input:focus{border-color:var(--ring-hover)}
   width:calc(100% - 24px);max-width:776px;margin:0 auto;
   z-index:60;padding:10px 14px;
   background:var(--card);border:1px solid var(--line2);border-radius:13px;
-  box-shadow:none;
+  box-shadow:0 6px 24px rgba(0,0,0,.7);
   color:#fff;font-size:13px;font-weight:600;text-align:center;
   opacity:0;pointer-events:none;transform:translateY(6px);
   transition:opacity .2s,transform .2s;
@@ -681,12 +690,11 @@ body.on-btc{overflow:hidden}
 body.on-btc .top{visibility:hidden;pointer-events:none;z-index:40}
 
 @media (max-width:640px){
-  body{padding:0 8px 96px}
-  .top{margin:0 -8px;padding:4px 8px 5px}
+  body{padding:4px 8px 96px}
+  .top{margin:0 -8px;padding:6px 8px 5px}
   .infobar{left:8px;right:8px}
   .menu{right:8px}
   .summary{width:calc(100% - 16px);bottom:8px}
-  .summary-mask{height:41px}
   .actions{width:calc(100% - 16px);bottom:8px}
   .bk-row{width:calc(100% - 16px);bottom:8px}
   .toast{width:calc(100% - 16px)}
@@ -694,18 +702,12 @@ body.on-btc .top{visibility:hidden;pointer-events:none;z-index:40}
 @media (max-width:400px){
   .bh-in svg{display:none}
   .bh-in{letter-spacing:.06em}
-  header{padding:5px 6px 5px 12px}
+  header{padding:8px 6px 8px 12px}
   .iconbtn{width:34px;height:34px}
   .iconbtn svg{width:20px;height:20px}
   .actions{--box:32px;padding:6px}
   .list-pill svg{width:20px;height:20px}
 }
-@media (min-width:801px){
-  .wrap{max-width:none}
-  .summary,.actions,.bk-row,.toast{max-width:none;width:calc(100% - 24px)}
-}
-* { scrollbar-width: none; }
-*::-webkit-scrollbar { display: none; width: 0; height: 0; }
 #blackout{
   position:fixed;inset:0;z-index:9999;background:#000;
   display:none;align-items:center;justify-content:center;
@@ -744,6 +746,10 @@ body.on-btc .top{visibility:hidden;pointer-events:none;z-index:40}
     </header>
     <div class="infobar" id="infoBar"></div>
     <div class="menu" id="settingsMenu">
+      <button class="menu-item" id="menuWallets">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Wallets</span>
+      </button>
       <button class="menu-item" id="menuPrices">
         <svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
         <span>Prices</span>
@@ -751,10 +757,6 @@ body.on-btc .top{visibility:hidden;pointer-events:none;z-index:40}
       <button class="menu-item" id="menuBtc">
         <svg viewBox="0 0 24 24"><path d="M7 3v3"/><rect x="5" y="6" width="4" height="9" rx="1"/><path d="M7 15v3"/><path d="M17 6v3"/><rect x="15" y="9" width="4" height="8" rx="1"/><path d="M17 17v3"/></svg>
         <span>BTC Live</span>
-      </button>
-      <button class="menu-item" id="menuWallets">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span>Wallets</span>
       </button>
       <button class="menu-item" id="menuMore">
         <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="#fff"/><circle cx="12" cy="12" r="1.5" fill="#fff"/><circle cx="19" cy="12" r="1.5" fill="#fff"/></svg>
@@ -790,6 +792,8 @@ body.on-btc .top{visibility:hidden;pointer-events:none;z-index:40}
 </div>
 
 <div class="toast" id="toast"></div>
+
+<div id="blackout"><div id="boBadge"></div></div>
 
 <div class="overlay" id="overlay">
   <div class="modal add-modal">
@@ -928,13 +932,11 @@ body.on-btc .top{visibility:hidden;pointer-events:none;z-index:40}
   </div>
 </div>
 
-<div id="blackout"><div id="boBadge"></div></div>
-
 <script>
 const API = "https://api.hyperliquid.xyz/info";
 const EXPLORER = "https://hyperdash.com/address/";
 const LEGACY = ["hl_wallets", "hl_hidden", "hl_alerts", "hl_known", "hl_tg", "hl_cache", "hl_saved_at", "hl_favs", "hl_cfg"];
-const REFRESH_OPTS = [10, 15];
+const REFRESH_OPTS = [1, 5, 10, 15];
 const ALERT_OPTS = [15, 30, 60, 120, 300];
 const ALERT_SHOW_MS = 5000;
 const MENU_AUTO_CLOSE_MS = 5000;
@@ -1001,7 +1003,7 @@ const refreshMs = () => S.cfg.refreshMin * 60 * 1000;
 /* Block text selection, the long-press context menu and dragging everywhere
    except inside text inputs, so typing and pasting still work normally. */
 const isEditable = t => !!(t && t.closest && t.closest("input, textarea"));
-const isGuarded = t => !!(t && t.closest && t.closest(".prow, .listrow, .summary, .iconbtn, .list-pill, .name, .bh-in, .menu-item, button")) && !isEditable(t);
+const isGuarded = t => !!(t && t.closest && t.closest(".prow, .listrow, .summary, .iconbtn, .list-pill, .name, .bh-in, .menu-item, button")) && !isEditable(t) && !t.closest(".detail");
 document.addEventListener("contextmenu", e => { if(isGuarded(e.target)) e.preventDefault(); });
 document.addEventListener("selectstart", e => { if(isGuarded(e.target)) e.preventDefault(); });
 document.addEventListener("dragstart", e => { if(isGuarded(e.target)) e.preventDefault(); });
@@ -1193,7 +1195,7 @@ const Store = (() => {
   const listen = fn => { if(bc) bc.onmessage = e => fn(e.data); };
 
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }catch(e){}
-  return {persist, persistCache, apply, load, listen, get, set};
+  return {persist, persistCache, apply, load, listen, get, set, del};
 })();
 
 const Api = (() => {
@@ -1358,9 +1360,9 @@ async function copyText(text){
   }
 }
 
-const PRICE_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Crypto Prices<\/title>\n  <style>\n    :root {\n      --header-color: #161616;\n      --background: #000000;\n      --surface: #161616;\n      --widget-border: 1px solid #484848;\n      --widget-gap: 4px;\n      --page-padding: 8px;\n    }\n\n    * {\n      -webkit-tap-highlight-color: transparent;\n      -webkit-text-size-adjust: none;\n      touch-action: pan-y;\n      margin: 0;\n      padding: 0;\n    }\n\n    html {\n      overflow-x: hidden;\n    }\n\n    body {\n      background-color: var(--background);\n      color: #fff;\n      font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n      -webkit-touch-callout: none;\n      -webkit-user-select: none;\n      user-select: none;\n      overscroll-behavior-y: contain;\n      min-height: 100vh;\n      overflow-x: hidden;\n    }\n\n    .header {\n      background-color: var(--header-color);\n      padding: 0 6px;\n      height: 42px;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      gap: 10px;\n      position: fixed;\n      top: 4px;\n      left: var(--page-padding);\n      right: var(--page-padding);\n      z-index: 1000;\n      border-radius: 14px;\n      box-shadow: none;\n      border: 1px solid #484848;\n    }\n\n    .header-title {\n      flex: 1;\n      text-align: center;\n      font-weight: 600;\n      font-size: 18px;\n      line-height: 1.25;\n      letter-spacing: -.01em;\n    }\n\n    .iconbtn {\n      background: none;\n      border: none;\n      color: #fff;\n      cursor: pointer;\n      width: 34px;\n      height: 34px;\n      padding: 0;\n      border-radius: 12px;\n      flex-shrink: 0;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n    }\n    .iconbtn svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n\n    .container {\n      max-width: 1200px;\n      margin: 0 auto;\n      padding: 52px var(--page-padding) 16px;\n    }\n\n    .widgets-container {\n      display: flex;\n      flex-wrap: wrap;\n      justify-content: center;\n      gap: var(--widget-gap);\n      margin-bottom: var(--widget-gap);\n    }\n\n    .widget {\n      background-color: var(--surface);\n      border-radius: 6px;\n      width: calc(50% - var(--widget-gap)/2);\n      max-width: 350px;\n      min-width: 240px;\n      overflow: hidden;\n      border: var(--widget-border);\n      transform: translateZ(0);\n      pointer-events: none;\n    }\n\n    .tradingview-widget-container.quote { height: 65px; }\n    .tradingview-widget-container.mini { height: 140px; }\n    .tradingview-widget-container iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }\n\n    @media (max-width: 900px) {\n      .widget {\n        width: 100%;\n        max-width: 400px;\n      }\n    }\n\n    @media (max-width: 480px) {\n      .widget { min-width: 200px; }\n    }\n\n    @media (max-width: 400px) {\n      .iconbtn { width: 34px; height: 34px; }\n      .iconbtn svg { width: 20px; height: 20px; }\n    }\n\n    .container { max-width: none; }\n    .widget { width: 100%; max-width: none; min-width: 0; box-sizing: border-box; }\n    .widgets-container:nth-child(-n+2) { flex-wrap: nowrap; }\n    .widgets-container:nth-child(-n+2) .widget { width: calc(50% - var(--widget-gap)/2); }\n  \n* { scrollbar-width: none; }\n*::-webkit-scrollbar { display: none; width: 0; height: 0; }\n<\/style>\n<\/head>\n<body>\n  <div class=\"header\">\n    <button class=\"iconbtn\" id=\"backBtn\" aria-label=\"Back\"><svg viewBox=\"0 0 24 24\"><path d=\"M19 12H5\"/><path d=\"M12 19l-7-7 7-7\"/><\/svg><\/button>\n    <div class=\"header-title\">Crypto Prices<\/div>\n    <button class=\"iconbtn\" id=\"settingsBtn\" aria-label=\"Settings\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\"/><\/svg><\/button>\n  <\/div>\n\n  <div class=\"container\">\n    <div class=\"widgets-container\">\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22BINANCE%3ABTCUSDT%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22BINANCE%3AETHUSDT%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"widgets-container\">\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22BYBIT%3AXAUTUSDT%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22TVC%3AUKOIL%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"widgets-container\">\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22CRYPTOCAP%3AUSDT.D%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"widgets-container\">\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22CRYPTOCAP%3ABTC.D%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22CRYPTOCAP%3AETH.D%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n    <\/div>\n  <\/div>\n\n  <script>\n    (function() {\n      document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });\n      document.addEventListener('gesturestart', e => e.preventDefault());\n      document.addEventListener('touchmove', e => { if (e.scale !== 1) e.preventDefault() }, { passive: false });\n\n      document.getElementById('backBtn').addEventListener('click', () => {\n        parent.postMessage('crypto-prices-back', '*');\n      });\n      document.getElementById('settingsBtn').addEventListener('click', () => {\n        parent.postMessage('crypto-prices-settings', '*');\n      });\n      document.addEventListener('pointerdown', e => {\n        if (!e.target.closest('.header')) parent.postMessage('crypto-prices-tap', '*');\n      });\n    })();\n  <\/script>\n<\/body>\n<\/html>";
+const PRICE_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">\n  <title>Crypto Prices<\/title>\n  <style>\n    :root {\n      --header-color: #161616;\n      --background: #000000;\n      --surface: #161616;\n      --widget-border: 1px solid #363636;\n      --widget-gap: 4px;\n      --page-padding: 8px;\n    }\n\n    * {\n      -webkit-tap-highlight-color: transparent;\n      -webkit-text-size-adjust: none;\n      touch-action: pan-y;\n      margin: 0;\n      padding: 0;\n    }\n\n    html {\n      overflow-x: hidden;\n    }\n\n    body {\n      background-color: var(--background);\n      color: #fff;\n      font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n      -webkit-touch-callout: none;\n      -webkit-user-select: none;\n      user-select: none;\n      overscroll-behavior-y: contain;\n      min-height: 100vh;\n      overflow-x: hidden;\n    }\n\n    .header {\n      background-color: var(--header-color);\n      padding: 0 6px;\n      height: 48px;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      gap: 10px;\n      position: fixed;\n      top: 10px;\n      left: var(--page-padding);\n      right: var(--page-padding);\n      z-index: 1000;\n      border-radius: 14px;\n      box-shadow: 0 6px 24px rgba(0,0,0,.6);\n      border: 1px solid #363636;\n    }\n\n    .header-title {\n      flex: 1;\n      text-align: center;\n      font-weight: 600;\n      font-size: 18px;\n      line-height: 1.25;\n      letter-spacing: -.01em;\n    }\n\n    .iconbtn {\n      background: none;\n      border: none;\n      color: #fff;\n      cursor: pointer;\n      width: 38px;\n      height: 38px;\n      padding: 0;\n      border-radius: 12px;\n      flex-shrink: 0;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n    }\n    .iconbtn svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n\n    .container {\n      max-width: 1200px;\n      margin: 0 auto;\n      padding: 64px var(--page-padding) 16px;\n    }\n\n    .widgets-container {\n      display: flex;\n      flex-wrap: wrap;\n      justify-content: center;\n      gap: var(--widget-gap);\n      margin-bottom: var(--widget-gap);\n    }\n\n    .widget {\n      background-color: var(--surface);\n      border-radius: 6px;\n      width: calc(50% - var(--widget-gap)/2);\n      max-width: 350px;\n      min-width: 240px;\n      overflow: hidden;\n      border: var(--widget-border);\n      transform: translateZ(0);\n      pointer-events: none;\n    }\n\n    .tradingview-widget-container.quote { height: 65px; }\n    .tradingview-widget-container.mini { height: 140px; }\n    .tradingview-widget-container iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }\n\n    @media (max-width: 900px) {\n      .widget {\n        width: 100%;\n        max-width: 400px;\n      }\n    }\n\n    @media (max-width: 480px) {\n      .widget { min-width: 200px; }\n    }\n\n    @media (max-width: 400px) {\n      .iconbtn { width: 34px; height: 34px; }\n      .iconbtn svg { width: 20px; height: 20px; }\n    }\n  <\/style>\n<\/head>\n<body>\n  <div class=\"header\">\n    <button class=\"iconbtn\" id=\"backBtn\" aria-label=\"Back\"><svg viewBox=\"0 0 24 24\"><path d=\"M19 12H5\"/><path d=\"M12 19l-7-7 7-7\"/><\/svg><\/button>\n    <div class=\"header-title\">Crypto Prices<\/div>\n    <button class=\"iconbtn\" id=\"settingsBtn\" aria-label=\"Settings\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z\"/><\/svg><\/button>\n  <\/div>\n\n  <div class=\"container\">\n    <div class=\"widgets-container\">\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22BINANCE%3ABTCUSDT%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22BINANCE%3AETHUSDT%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"widgets-container\">\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22BYBIT%3AXAUTUSDT%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container quote\"><iframe src=\"https://s.tradingview.com/embed-widget/single-quote/?locale=en#%7B%22symbol%22%3A%22TVC%3AUKOIL%22%2C%22width%22%3A%22100%25%22%2C%22isTransparent%22%3Atrue%2C%22colorTheme%22%3A%22dark%22%2C%22locale%22%3A%22en%22%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"widgets-container\">\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container mini\"><iframe src=\"https://s.tradingview.com/embed-widget/mini-symbol-overview/?locale=en#%7B%22symbol%22%3A%22CRYPTOCAP%3ABTC.D%22%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%2C%22locale%22%3A%22en%22%2C%22colorTheme%22%3A%22dark%22%2C%22isTransparent%22%3Atrue%2C%22autosize%22%3Atrue%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container mini\"><iframe src=\"https://s.tradingview.com/embed-widget/mini-symbol-overview/?locale=en#%7B%22symbol%22%3A%22CRYPTOCAP%3AETH.D%22%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%2C%22locale%22%3A%22en%22%2C%22colorTheme%22%3A%22dark%22%2C%22isTransparent%22%3Atrue%2C%22autosize%22%3Atrue%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n    <\/div>\n    <div class=\"widgets-container\">\n      <div class=\"widget\">\n        <div class=\"tradingview-widget-container mini\"><iframe src=\"https://s.tradingview.com/embed-widget/mini-symbol-overview/?locale=en#%7B%22symbol%22%3A%22CRYPTOCAP%3AUSDT.D%22%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%2C%22locale%22%3A%22en%22%2C%22colorTheme%22%3A%22dark%22%2C%22isTransparent%22%3Atrue%2C%22autosize%22%3Atrue%7D\" loading=\"eager\" scrolling=\"no\" allowtransparency=\"true\" frameborder=\"0\"><\/iframe><\/div>\n      <\/div>\n    <\/div>\n  <\/div>\n\n  <script>\n    (function() {\n      document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });\n      document.addEventListener('gesturestart', e => e.preventDefault());\n      document.addEventListener('touchmove', e => { if (e.scale !== 1) e.preventDefault() }, { passive: false });\n\n      document.getElementById('backBtn').addEventListener('click', () => {\n        parent.postMessage('crypto-prices-back', '*');\n      });\n      document.getElementById('settingsBtn').addEventListener('click', () => {\n        parent.postMessage('crypto-prices-settings', '*');\n      });\n      document.addEventListener('pointerdown', e => {\n        if (!e.target.closest('.header')) parent.postMessage('crypto-prices-tap', '*');\n      });\n    })();\n  <\/script>\n<\/body>\n<\/html>";
 
-const BTC_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Bitcoin · minimal alert<\/title>\n<style>\n:root {\n  --bg: #000;\n  --text: #E0E0E0;\n  --muted: #B0B0B0;\n  --icon-muted: #A0A0A0;\n  --down: #F44336;\n  --stale: #666;\n  --alarm: #1E88E5;\n  --modal-bg: rgba(0, 0, 0, .75);\n  --panel: #111;\n  --panel-border: #2a2a2a;\n  --display-bg: #1c1c1c;\n  --display-border: #3a3a3a;\n  --key-bg: #1a1a1a;\n  --key-border: #333;\n  --key-text: #ddd;\n  --key-del-bg: #222;\n  --key-del-text: #aaa;\n  --key-active: #2a2a2a;\n  --enter-bg: #fff;\n  --enter-text: #000;\n}\n\n* {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n  -webkit-tap-highlight-color: transparent;\n}\n\nbody {\n  background: var(--bg);\n  color: var(--text);\n  height: 100vh;\n  overflow: hidden;\n  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;\n  text-align: center;\n}\n\nbutton {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n\n.ic { display: inline-flex; width: 1em; height: 1em; flex-shrink: 0; }\n.ic svg { width: 100%; height: 100%; fill: currentColor; }\n\n/* Layout visibility is controlled by one mechanism: body.portrait */\nbody.portrait #price-container,\nbody.portrait #alert-modal { display: none; }\n\n#landscape-message {\n  position: fixed;\n  inset: 0;\n  background: var(--bg);\n  display: none;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  z-index: 9999;\n  font-size: 1.5em;\n}\nbody.portrait #landscape-message { display: flex; }\n#landscape-message .ic {\n  font-size: 3em;\n  margin-bottom: 15px;\n  animation: rotate-device 2s infinite ease-in-out;\n}\n@keyframes rotate-device {\n  0%, 100% { transform: rotate(0deg); }\n  50% { transform: rotate(90deg); }\n}\n\n#price-container {\n  position: relative;\n  height: 100%;\n  width: 100%;\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n#title-container {\n  display: flex;\n  align-items: center;\n  position: absolute;\n  top: 10vh;\n  left: 50%;\n  transform: translateX(-50%);\n  white-space: nowrap;\n}\n#title { font-size: 2em; margin-right: .5em; letter-spacing: .5px; }\n\n#alert-icon {\n  font-size: 1.8em;\n  margin-right: .5em;\n  color: var(--muted);\n  transition: color .2s;\n}\n#alert-icon.active { color: #fff; }\n#alert-icon.fired { color: var(--alarm); }\n\n#battery-header {\n  width: 50px;\n  height: 25px;\n  border-radius: 12.5px;\n  background-color: var(--bg);\n  border: 2px solid var(--icon-muted);\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  font-size: 1.2em;\n  color: #fff;\n  font-weight: bold;\n  margin-left: 1.5em;\n  position: relative;\n}\n#battery-header::after {\n  content: '';\n  position: absolute;\n  right: -6px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 6px;\n  height: 12px;\n  background-color: var(--icon-muted);\n  border-radius: 0 3px 3px 0;\n}\n#battery-level.low-battery { color: var(--down); }\n\n#price {\n  font-size: 20em;\n  font-weight: bold;\n  line-height: 1;\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  font-feature-settings: \"kern\" 1, \"liga\" 0;\n  transition: color .6s;\n}\n#price.stale {\n  color: var(--stale);\n  animation: blink 1.6s ease-in-out infinite;\n}\n@keyframes blink {\n  0%, 100% { opacity: 1; }\n  50% { opacity: .3; }\n}\n#price.alarm {\n  color: var(--alarm);\n  animation: alarm-pulse .5s ease-in-out infinite;\n}\n@keyframes alarm-pulse {\n  0%, 100% { transform: translate(-50%, -50%) scale(1); }\n  50% { transform: translate(-50%, -50%) scale(1.06); }\n}\n\n#change-info {\n  display: flex;\n  align-items: center;\n  position: absolute;\n  bottom: 10vh;\n  left: 50%;\n  transform: translateX(-50%);\n  white-space: nowrap;\n}\n.change-label { font-size: 2em; color: var(--muted); margin-right: .5em; }\n.change-text { font-size: 2em; }\n.change-icon { font-size: 2em; margin-left: .8em; }\n\n/* Alert modal */\n#alert-modal {\n  position: fixed;\n  inset: 0;\n  background: var(--modal-bg);\n  backdrop-filter: blur(2px);\n  display: none;\n  justify-content: center;\n  align-items: center;\n  z-index: 10000;\n}\n#alert-modal.open { display: flex; }\n\n#alert-form {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  background: var(--panel);\n  padding: 16px;\n  border-radius: 20px;\n  box-shadow: 0 20px 40px rgba(0, 0, 0, .8);\n  border: 1px solid var(--panel-border);\n  user-select: none;\n  -webkit-user-select: none;\n}\n#alert-top { display: flex; align-items: center; gap: 8px; }\n#alert-top .ic { font-size: 1.5rem; color: var(--muted); }\n\n#alert-display {\n  flex: 1;\n  height: 44px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: var(--display-bg);\n  border: 1px solid var(--display-border);\n  border-radius: 40px;\n  color: #fff;\n  font-size: 1.3rem;\n  font-weight: 500;\n  letter-spacing: .5px;\n  white-space: nowrap;\n  overflow: hidden;\n  transition: border-color .2s;\n}\n#alert-prev { text-align: center; font-size: .85rem; color: var(--muted); }\n#alert-prev:empty { display: none; }\n#alert-display.empty { color: var(--stale); font-size: .9rem; font-weight: 400; }\n#alert-display.flash { border-color: #888; }\n\n#keypad {\n  display: grid;\n  grid-template-columns: repeat(3, 56px);\n  grid-auto-rows: 40px;\n  gap: 8px;\n}\n#keypad button {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: var(--key-bg);\n  color: var(--key-text);\n  border: 1px solid var(--key-border);\n  border-radius: 12px;\n  font-weight: 500;\n  font-size: 1.2rem;\n  transition: background .12s;\n  touch-action: manipulation;\n}\n#keypad button:active { background: var(--key-active); }\n#keypad .ic { font-size: 1.3rem; }\n#keypad .key-del { background: var(--key-del-bg); color: var(--key-del-text); }\n#keypad .key-enter { background: var(--enter-bg); color: var(--enter-text); border: none; }\n#keypad .key-enter:active { background: #e0e0e0; }\n\n/* Responsive price size */\n@media (max-width: 1900px) { #price { font-size: 18em; } }\n@media (max-width: 1700px) { #price { font-size: 16em; } }\n@media (max-width: 1400px) { #price { font-size: 14em; } }\n@media (max-width: 1200px) { #price { font-size: 12em; } }\n@media (max-width: 900px)  { #price { font-size: 10em; } }\n@media (max-width: 700px)  { #price { font-size: 8em; } }\n@media (max-width: 500px)  { #price { font-size: 6em; } }\n\n@media (min-width: 801px) {\n  #battery-header { display: none !important; }\n  #alert-icon { font-size: clamp(1.8em, 2.9vw, 4.5em); }\n  #title { margin-right: 0; font-size: clamp(2em, 3.2vw, 5em); }\n  #title-container { top: 9vh; }\n  #price { font-size: min(17vw, 46vh); }\n  #change-info { bottom: 9vh; }\n  .change-label, .change-text { font-size: clamp(2em, 3.2vw, 5em); }\n  .change-icon { font-size: clamp(2em, 3.2vw, 5em); }\n}\n<\/style>\n<\/head>\n<body>\n\n<div id=\"landscape-message\" role=\"status\">\n  <i class=\"ic\" data-i=\"screen_rotation\"><\/i>\n  <p>Please rotate your device<\/p>\n<\/div>\n\n<div id=\"alert-modal\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Set target price\">\n  <div id=\"alert-form\">\n    <div id=\"alert-top\">\n      <i class=\"ic\" data-i=\"notifications_active\"><\/i>\n      <div id=\"alert-display\" class=\"empty\">target price<\/div>\n    <\/div>\n    <div id=\"alert-prev\"><\/div>\n    <div id=\"keypad\"><\/div>\n  <\/div>\n<\/div>\n\n<div id=\"price-container\">\n  <div id=\"title-container\">\n    <button id=\"alert-icon\" class=\"ic\" type=\"button\" aria-label=\"Set price alert\" aria-pressed=\"false\"><\/button>\n    <div id=\"title\">BITCOIN PRICE<\/div>\n    <button id=\"battery-header\" type=\"button\" aria-label=\"Refresh price\">\n      <span id=\"battery-level\"><\/span>\n    <\/button>\n  <\/div>\n\n  <div id=\"price\"><\/div>\n\n  <div id=\"change-info\">\n    <span class=\"change-label\">24H CHANGE<\/span>\n    <span id=\"change\" class=\"change-text\"><\/span>\n    <i id=\"change-icon\" class=\"ic change-icon\"><\/i>\n  <\/div>\n<\/div>\n\n<script>\n(function () {\n  'use strict';\n\n  /* ---------- Configuration ---------- */\n  const CONFIG = {\n    API_URL: 'https://api.hyperliquid.xyz/info',\n    SYMBOL: 'BTC',\n    // prevDayPx from Hyperliquid is the reference price of the previous day, not a rolling 24h open.\n    REQUEST_TIMEOUT_MS: 4000,\n    REFRESH_MS: 5000,\n    STALE_AFTER_MS: 15000,\n    SUCCESS_TO_RECOVER: 2,       // successful fetches needed before leaving stale state\n    ALERT_TOLERANCE: 50,         // USD band around the target that counts as \"reached\"\n    MAX_DIGITS: 7,\n    LONG_PRESS_MS: 3000,\n    ALARM_REPEATS: 3,\n    ALARM_GAP_MS: 1500,\n    ALARM_VISUAL_MS: 7000,       // how long the price pulses on alert (sound timing is separate)\n    CHIME_NOTES: [[784, 0.5, 0.1, 0], [1046, 0.7, 0.15, 0.1], [1318, 0.9, 0.2, 0.2]],\n    KEYS: { data: 'bitcoinData', alert: 'bitcoinAlertPrice' },\n    COLORS: { up: '#4CAF50', down: '#F44336', flat: '#E0E0E0' }\n  };\n\n  const ICONS = {\n    notifications_none: 'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z',\n    notifications_active: 'M7.58 4.08L6.15 2.65C3.75 4.48 2.17 7.3 2.01 10.5h2c.15-2.65 1.51-4.97 3.57-6.42zm12.41 6.42h2c-.16-3.2-1.74-6.02-4.14-7.85l-1.43 1.43c2.05 1.45 3.41 3.77 3.57 6.42zM18 11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-6 11c.14 0 .27-.01.4-.04.65-.14 1.18-.58 1.44-1.18.1-.24.15-.5.15-.78h-4c.01 1.1.9 2 2.01 2z',\n    trending_up: 'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z',\n    trending_down: 'M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z',\n    trending_flat: 'M22 12l-4-4v3H3v2h15v3z',\n    cloud_off: 'M19.35 10.04C18.67 6.59 15.64 4 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46C10.21 6.23 11.08 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3 0 1.13-.64 2.11-1.56 2.62l1.45 1.45C23.16 18.16 24 16.68 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74C2.56 8.15 0 10.77 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z',\n    error: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z',\n    backspace: 'M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z',\n    check: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',\n    screen_rotation: 'M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81 1.33-1.32zm-6.25-.77c-.59-.59-1.54-.59-2.12 0L1.75 8.11c-.59.59-.59 1.54 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12L10.23 1.75zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02-6.36 6.36zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81-1.33 1.32z'\n  };\n\n  /* ---------- DOM refs ---------- */\n  const $ = id => document.getElementById(id);\n  const priceEl = $('price');\n  const changeEl = $('change');\n  const changeIcon = $('change-icon');\n  const alertIcon = $('alert-icon');\n  const alertModal = $('alert-modal');\n  const display = $('alert-display');\n  const prevEl = $('alert-prev');\n  const keypad = $('keypad');\n  const batteryLevelEl = $('battery-level');\n  const batteryButton = $('battery-header');\n\n  /* ---------- State (single source of truth) ---------- */\n  const state = {\n    price: 0,            // value currently shown\n    change: NaN,         // 24h change % currently shown\n    alertDir: null,      // 'up' or 'down', resolved on the first live price after setting\n    lastLive: 0,         // timestamp of last live data (live fetch or cache)\n    lastError: null,     // last fetch error message, null when healthy\n    stale: false,\n    recoverCount: 0,\n    inFlight: null,      // AbortController of the running request\n    refreshId: null,\n    active: false,       // true while live refresh is running\n    portrait: null,\n    wakeLock: null,\n    entry: '',\n    alertPrice: null,\n    alertTriggered: false,\n    alarmTimers: [],\n    visualTimer: null,\n    flashTimer: null,\n    pressTimer: null,\n    pressFired: false,\n    audioCtx: null\n  };\n\n  /* ---------- Helpers ---------- */\n  function setIcon(el, name) {\n    el.innerHTML = '<svg viewBox=\"0 0 24 24\"><path d=\"' + ICONS[name] + '\"/><\/svg>';\n  }\n\n  // The sandboxed frame has no storage of its own. Reads come from a snapshot\n  // the parent injects; writes are posted back to the parent, which stores them.\n  const BOOT = /*__BOOT__*/null;\n  const store = {\n    get(k) { return BOOT && BOOT[k] !== undefined ? BOOT[k] : null; },\n    set(k, v) { try { parent.postMessage({ type: 'btc-store', key: k, value: String(v) }, '*'); } catch (_) {} },\n    del(k) { try { parent.postMessage({ type: 'btc-store', key: k, value: null }, '*'); } catch (_) {} }\n  };\n\n  const fmt = n => Math.round(n).toLocaleString('en-US');\n\n  /* ---------- Status (one function decides stale state) ---------- */\n  // Returns true if the stale flag changed.\n  function evaluateStale() {\n    const expired = Date.now() - state.lastLive > CONFIG.STALE_AFTER_MS;\n    const offline = !navigator.onLine;\n    const recovering = state.stale && state.recoverCount < CONFIG.SUCCESS_TO_RECOVER;\n    const next = offline || expired || recovering;\n    if (next === state.stale) return false;\n    if (!next) state.recoverCount = 0;\n    state.stale = next;\n    return true;\n  }\n\n  /* ---------- Rendering (one function paints everything) ---------- */\n  function render() {\n    const offline = !navigator.onLine;\n\n    priceEl.textContent = state.price > 0 ? fmt(state.price) : '---';\n    priceEl.classList.toggle('stale', state.stale);\n\n    if (state.price > 0 && Number.isFinite(state.change)) {\n      const c = state.change;\n      changeEl.textContent = c.toFixed(2) + '%';\n      changeEl.style.color = c > 0 ? CONFIG.COLORS.up : (c < 0 ? CONFIG.COLORS.down : CONFIG.COLORS.flat);\n      setIcon(changeIcon, c > 0 ? 'trending_up' : (c < 0 ? 'trending_down' : 'trending_flat'));\n    } else {\n      changeEl.textContent = '--%';\n      changeEl.style.color = CONFIG.COLORS.flat;\n      setIcon(changeIcon, 'trending_flat');\n    }\n\n    if (offline) setIcon(changeIcon, 'cloud_off');\n    else if (state.lastError) setIcon(changeIcon, 'error');\n\n    const pending = state.alertPrice !== null && !state.alertTriggered;\n    setIcon(alertIcon, state.alertPrice !== null ? 'notifications_active' : 'notifications_none');\n    alertIcon.classList.toggle('active', pending);\n    alertIcon.classList.toggle('fired', state.alertTriggered);\n    alertIcon.setAttribute('aria-pressed', String(pending));\n  }\n\n  /* ---------- Audio ---------- */\n  function unlockAudio() {\n    try {\n      state.audioCtx = state.audioCtx || new (window.AudioContext || window.webkitAudioContext)();\n      if (state.audioCtx.state === 'suspended') state.audioCtx.resume();\n    } catch (_) {}\n  }\n\n  function playChime() {\n    const ctx = state.audioCtx;\n    if (!ctx) return;\n    const t0 = ctx.currentTime;\n    CONFIG.CHIME_NOTES.forEach(([freq, dur, vol, delay]) => {\n      const osc = ctx.createOscillator();\n      const gain = ctx.createGain();\n      osc.connect(gain);\n      gain.connect(ctx.destination);\n      osc.type = 'sine';\n      osc.frequency.value = freq;\n      const t = t0 + delay;\n      gain.gain.setValueAtTime(vol, t);\n      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);\n      osc.start(t);\n      osc.stop(t + dur);\n    });\n  }\n\n  /* ---------- Alert logic ---------- */\n  function clearAlarmTimers() {\n    state.alarmTimers.forEach(clearTimeout);\n    state.alarmTimers = [];\n  }\n\n  function clearVisual() {\n    clearTimeout(state.visualTimer);\n    state.visualTimer = null;\n    priceEl.classList.remove('alarm');\n  }\n\n  function fireAlert() {\n    state.alertTriggered = true;\n    clearAlarmTimers();\n    clearVisual();\n    priceEl.classList.add('alarm');\n    state.visualTimer = setTimeout(() => {\n      priceEl.classList.remove('alarm');\n      state.visualTimer = null;\n    }, CONFIG.ALARM_VISUAL_MS);\n    for (let i = 0; i < CONFIG.ALARM_REPEATS; i++) {\n      state.alarmTimers.push(setTimeout(playChime, i * CONFIG.ALARM_GAP_MS));\n    }\n    try { parent.postMessage({ type: 'btc-alert', price: state.alertPrice }, '*'); } catch (_) {}\n    saveAlert();\n  }\n\n  // The direction is fixed on the first live price after the alert is set:\n  // target above the price means \"fire when price rises to target\", and vice versa.\n  // If the target is already reached at that point, the alert fires immediately.\n  function checkAlert(price) {\n    if (state.alertPrice === null || state.alertTriggered || !(price > 0)) return;\n    const target = state.alertPrice;\n    if (state.alertDir === null) { state.alertDir = target >= price ? 'up' : 'down'; saveAlert(); }\n    const reached = state.alertDir === 'up'\n      ? price >= target - CONFIG.ALERT_TOLERANCE\n      : price <= target + CONFIG.ALERT_TOLERANCE;\n    if (reached) fireAlert();\n  }\n\n  function saveAlert() {\n    if (state.alertPrice === null) store.del(CONFIG.KEYS.alert);\n    else store.set(CONFIG.KEYS.alert, JSON.stringify({ price: state.alertPrice, fired: state.alertTriggered, dir: state.alertDir }));\n  }\n\n  function loadAlert() {\n    let saved = null;\n    try { saved = JSON.parse(store.get(CONFIG.KEYS.alert)); } catch (_) {}\n    if (typeof saved === 'number') saved = { price: saved, fired: false };\n    if (saved && saved.price > 0) {\n      state.alertPrice = saved.price;\n      state.alertTriggered = !!saved.fired;\n      state.alertDir = saved.dir === 'up' || saved.dir === 'down' ? saved.dir : null;\n    }\n  }\n\n  function setAlert(price) {\n    clearAlarmTimers();              // a new alert supersedes a ringing one\n    clearVisual();\n    state.alertPrice = price;\n    state.alertTriggered = false;\n    state.alertDir = null;\n    saveAlert();\n    if (!state.stale) checkAlert(state.price);\n    render();\n  }\n\n  function resetAlert() {\n    clearAlarmTimers();\n    clearVisual();\n    state.alertPrice = null;\n    state.alertTriggered = false;\n    state.alertDir = null;\n    saveAlert();\n    render();\n  }\n\n  /* ---------- Keypad / modal ---------- */\n  function renderEntry() {\n    display.textContent = state.entry ? Number(state.entry).toLocaleString('en-US') : 'target price';\n    display.classList.toggle('empty', !state.entry);\n  }\n\n  function openModal() {\n    state.entry = '';\n    renderEntry();\n    prevEl.textContent = state.alertPrice !== null ? 'Previous: ' + state.alertPrice.toLocaleString('en-US') : '';\n    alertModal.classList.add('open');\n  }\n\n  function closeModal() {\n    alertModal.classList.remove('open');\n    state.entry = '';\n    renderEntry();\n  }\n\n  function flashDisplay() {\n    clearTimeout(state.flashTimer);\n    display.classList.add('flash');\n    state.flashTimer = setTimeout(() => display.classList.remove('flash'), 300);\n  }\n\n  function pressKey(k) {\n    if (k === 'enter') {\n      const price = parseInt(state.entry, 10);\n      if (price > 0) {\n        setAlert(price);\n        closeModal();\n      } else {\n        flashDisplay();\n      }\n      return;\n    }\n    if (k === 'del') {\n      state.entry = state.entry.slice(0, -1);\n    } else if (state.entry.length < CONFIG.MAX_DIGITS && !(state.entry === '' && k === '0')) {\n      state.entry += k;\n    }\n    renderEntry();\n  }\n\n  function buildKeypad() {\n    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'enter'];\n    keypad.innerHTML = keys.map(k => {\n      let cls = '', inner = k;\n      if (k === 'del') { cls = ' class=\"key-del\"'; inner = '<i class=\"ic\" data-i=\"backspace\"><\/i>'; }\n      if (k === 'enter') { cls = ' class=\"key-enter\"'; inner = '<i class=\"ic\" data-i=\"check\"><\/i>'; }\n      const label = k === 'del' ? 'Delete' : k === 'enter' ? 'Confirm' : k;\n      return '<button type=\"button\" data-k=\"' + k + '\" aria-label=\"' + label + '\"' + cls + '>' + inner + '<\/button>';\n    }).join('');\n  }\n\n  /* ---------- Data ---------- */\n  function loadCache() {\n    let saved = null;\n    try { saved = JSON.parse(store.get(CONFIG.KEYS.data)); } catch (_) {}\n    if (saved && saved.price > 0) {\n      state.price = saved.price;\n      state.change = saved.change;\n      state.lastLive = saved.ts || 0;\n    }\n  }\n\n  function saveCache(price, change) {\n    store.set(CONFIG.KEYS.data, JSON.stringify({ price, change, ts: Date.now() }));\n  }\n\n  async function fetchBtc(signal) {\n    const res = await fetch(CONFIG.API_URL, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ type: 'metaAndAssetCtxs' }),\n      signal,\n      cache: 'no-store'\n    });\n    if (!res.ok) throw new Error('HTTP ' + res.status);\n    const json = await res.json();\n    const universe = json && json[0] && json[0].universe;\n    const ctxs = json && json[1];\n    if (!Array.isArray(universe) || !Array.isArray(ctxs)) throw new Error('bad response');\n    const idx = universe.findIndex(x => x.name === CONFIG.SYMBOL);\n    if (idx < 0 || !ctxs[idx]) throw new Error(CONFIG.SYMBOL + ' not found');\n    const item = ctxs[idx];\n    const price = parseFloat(item.midPx || item.markPx);\n    const open = parseFloat(item.prevDayPx);\n    if (!(price > 0)) throw new Error('invalid price');\n    const change = open > 0 ? ((price - open) / open) * 100 : 0;\n    return { price, change };\n  }\n\n  function onLiveData({ price, change }) {\n    if (state.stale) state.recoverCount++;\n    state.lastLive = Date.now();\n    state.lastError = null;\n    state.price = price;\n    state.change = change;\n    checkAlert(price);\n    saveCache(price, change);\n    evaluateStale();\n    render();\n  }\n\n  async function refreshNow() {\n    if (state.inFlight) return;\n\n    if (!navigator.onLine) {\n      evaluateStale();\n      render();\n      return;\n    }\n\n    const controller = new AbortController();\n    state.inFlight = controller;\n    const timer = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT_MS);\n    try {\n      const data = await fetchBtc(controller.signal);\n      if (state.inFlight !== controller) return;   // stopped while waiting\n      onLiveData(data);\n    } catch (err) {\n      if (state.inFlight !== controller) return;\n      state.lastError = err.name === 'AbortError' ? 'timeout' : err.message;\n      state.recoverCount = 0;\n      console.warn('BTC feed:', err);\n      evaluateStale();\n      render();\n    } finally {\n      clearTimeout(timer);\n      if (state.inFlight === controller) state.inFlight = null;\n    }\n  }\n\n  /* ---------- Lifecycle: run only in landscape and while visible ---------- */\n  async function requestWakeLock() {\n    if (!('wakeLock' in navigator)) return;\n    try {\n      const lock = await navigator.wakeLock.request('screen');\n      if (!state.active || document.visibilityState !== 'visible') {\n        lock.release();\n        return;\n      }\n      releaseWakeLock();\n      state.wakeLock = lock;\n    } catch (_) {}\n  }\n\n  function releaseWakeLock() {\n    if (state.wakeLock) {\n      state.wakeLock.release();\n      state.wakeLock = null;\n    }\n  }\n\n  function start() {\n    state.active = true;\n    refreshNow();\n    clearInterval(state.refreshId);\n    state.refreshId = setInterval(refreshNow, CONFIG.REFRESH_MS);\n    requestWakeLock();\n  }\n\n  function stop() {\n    state.active = false;\n    clearInterval(state.refreshId);\n    state.refreshId = null;\n    if (state.inFlight) {\n      state.inFlight.abort();\n      state.inFlight = null;\n    }\n    releaseWakeLock();\n  }\n\n  function sync() {\n    const shouldRun = !state.portrait && document.visibilityState === 'visible';\n    if (shouldRun && !state.active) start();\n    else if (!shouldRun && state.active) stop();\n  }\n\n  function applyOrientation() {\n    const portrait = window.innerHeight > window.innerWidth;\n    if (portrait === state.portrait) return;\n    state.portrait = portrait;\n    document.body.classList.toggle('portrait', portrait);\n    if (portrait) closeModal();\n    sync();\n  }\n\n  /* ---------- Battery (event-driven, no polling) ---------- */\n  async function initBattery() {\n    if (!navigator.getBattery) {\n      batteryLevelEl.textContent = 'N/A';\n      return;\n    }\n    try {\n      const battery = await navigator.getBattery();\n      const paint = () => {\n        const level = Math.round(battery.level * 100);\n        batteryLevelEl.textContent = level;\n        batteryLevelEl.classList.toggle('low-battery', level < 30);\n      };\n      paint();\n      battery.addEventListener('levelchange', paint);\n      battery.addEventListener('chargingchange', paint);\n    } catch (_) {\n      batteryLevelEl.textContent = 'N/A';\n    }\n  }\n\n  /* ---------- Events ---------- */\n  function bindEvents() {\n    const cancelPress = () => {\n      clearTimeout(state.pressTimer);\n      state.pressTimer = null;\n    };\n    alertIcon.addEventListener('pointerdown', () => {\n      state.pressFired = false;\n      cancelPress();\n      if (state.alertPrice === null) return;\n      state.pressTimer = setTimeout(() => {\n        state.pressTimer = null;\n        state.pressFired = true;\n        openModal();\n      }, CONFIG.LONG_PRESS_MS);\n    });\n    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => alertIcon.addEventListener(ev, cancelPress));\n    alertIcon.addEventListener('contextmenu', e => e.preventDefault());\n\n    alertIcon.addEventListener('click', () => {\n      if (state.pressFired) { state.pressFired = false; return; }\n      if (state.alertPrice !== null) resetAlert();   // clear a pending or fired alert\n      else openModal();                              // no alert set: open entry\n    });\n\n    // Browsers only allow audio after a user gesture; unlock it on the first one anywhere on the page.\n    ['pointerdown', 'keydown', 'touchend'].forEach(ev =>\n      document.addEventListener(ev, unlockAudio, { passive: true }));\n\n    batteryButton.addEventListener('click', refreshNow);\n\n    keypad.addEventListener('click', e => {\n      const b = e.target.closest('button');\n      if (b) pressKey(b.dataset.k);\n    });\n\n    alertModal.addEventListener('click', e => {\n      if (e.target === alertModal) closeModal();\n    });\n\n    document.addEventListener('keydown', e => {\n      if (!alertModal.classList.contains('open')) return;\n      if (e.key === 'Escape') closeModal();\n      else if (/^\\d$/.test(e.key)) pressKey(e.key);\n      else if (e.key === 'Backspace') pressKey('del');\n      else if (e.key === 'Enter') pressKey('enter');\n    });\n\n    window.addEventListener('online', () => {\n      evaluateStale();\n      render();\n      refreshNow();\n    });\n    window.addEventListener('offline', () => {\n      evaluateStale();\n      render();\n    });\n\n    document.addEventListener('visibilitychange', sync);\n    window.addEventListener('resize', applyOrientation);\n  }\n\n  /* ---------- Init ---------- */\n  function init() {\n    buildKeypad();\n    document.querySelectorAll('[data-i]').forEach(el => setIcon(el, el.dataset.i));\n\n    loadCache();\n    loadAlert();\n\n    bindEvents();\n    applyOrientation();\n    evaluateStale();\n    render();\n    initBattery();\n\n    setInterval(() => {\n      if (evaluateStale()) render();\n    }, 1000);\n  }\n\n  init();\n})();\n<\/script>\n<\/body>\n<\/html>\n";
+const BTC_HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Bitcoin · minimal alert<\/title>\n<style>\n:root {\n  --bg: #000;\n  --text: #E0E0E0;\n  --muted: #B0B0B0;\n  --icon-muted: #A0A0A0;\n  --down: #F44336;\n  --stale: #666;\n  --alarm: #1E88E5;\n  --modal-bg: rgba(0, 0, 0, .75);\n  --panel: #111;\n  --panel-border: #2a2a2a;\n  --display-bg: #1c1c1c;\n  --display-border: #3a3a3a;\n  --key-bg: #1a1a1a;\n  --key-border: #333;\n  --key-text: #ddd;\n  --key-del-bg: #222;\n  --key-del-text: #aaa;\n  --key-active: #2a2a2a;\n  --enter-bg: #fff;\n  --enter-text: #000;\n}\n\n* {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n  -webkit-tap-highlight-color: transparent;\n}\n\nbody {\n  background: var(--bg);\n  color: var(--text);\n  height: 100vh;\n  overflow: hidden;\n  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;\n  text-align: center;\n}\n\nbutton {\n  font: inherit;\n  color: inherit;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n\n.ic { display: inline-flex; width: 1em; height: 1em; flex-shrink: 0; }\n.ic svg { width: 100%; height: 100%; fill: currentColor; }\n\n/* Layout visibility is controlled by one mechanism: body.portrait */\nbody.portrait #price-container,\nbody.portrait #alert-modal { display: none; }\n\n#landscape-message {\n  position: fixed;\n  inset: 0;\n  background: var(--bg);\n  display: none;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  z-index: 9999;\n  font-size: 1.5em;\n}\nbody.portrait #landscape-message { display: flex; }\n#landscape-message .ic {\n  font-size: 3em;\n  margin-bottom: 15px;\n  animation: rotate-device 2s infinite ease-in-out;\n}\n@keyframes rotate-device {\n  0%, 100% { transform: rotate(0deg); }\n  50% { transform: rotate(90deg); }\n}\n\n#price-container {\n  position: relative;\n  height: 100%;\n  width: 100%;\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n#title-container {\n  display: flex;\n  align-items: center;\n  position: absolute;\n  top: 10vh;\n  left: 50%;\n  transform: translateX(-50%);\n  white-space: nowrap;\n}\n#title { font-size: 2em; margin-right: .5em; letter-spacing: .5px; }\n\n#alert-icon {\n  font-size: 1.8em;\n  margin-right: .5em;\n  color: var(--muted);\n  transition: color .2s;\n}\n#alert-icon.active { color: #fff; }\n#alert-icon.fired { color: var(--alarm); }\n\n#battery-header {\n  width: 50px;\n  height: 25px;\n  border-radius: 12.5px;\n  background-color: var(--bg);\n  border: 2px solid var(--icon-muted);\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  font-size: 1.2em;\n  color: #fff;\n  font-weight: bold;\n  margin-left: 1.5em;\n  position: relative;\n}\n#battery-header::after {\n  content: '';\n  position: absolute;\n  right: -6px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 6px;\n  height: 12px;\n  background-color: var(--icon-muted);\n  border-radius: 0 3px 3px 0;\n}\n#battery-level.low-battery { color: var(--down); }\n\n#price {\n  font-size: 20em;\n  font-weight: bold;\n  line-height: 1;\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  font-feature-settings: \"kern\" 1, \"liga\" 0;\n  transition: color .6s;\n}\n#price.stale {\n  color: var(--stale);\n  animation: blink 1.6s ease-in-out infinite;\n}\n@keyframes blink {\n  0%, 100% { opacity: 1; }\n  50% { opacity: .3; }\n}\n#price.alarm {\n  color: var(--alarm);\n  animation: alarm-pulse .5s ease-in-out infinite;\n}\n@keyframes alarm-pulse {\n  0%, 100% { transform: translate(-50%, -50%) scale(1); }\n  50% { transform: translate(-50%, -50%) scale(1.06); }\n}\n\n#change-info {\n  display: flex;\n  align-items: center;\n  position: absolute;\n  bottom: 10vh;\n  left: 50%;\n  transform: translateX(-50%);\n  white-space: nowrap;\n}\n.change-label { font-size: 2em; color: var(--muted); margin-right: .5em; }\n.change-text { font-size: 2em; }\n.change-icon { font-size: 2em; margin-left: .8em; }\n\n/* Alert modal */\n#alert-modal {\n  position: fixed;\n  inset: 0;\n  background: var(--modal-bg);\n  backdrop-filter: blur(2px);\n  display: none;\n  justify-content: center;\n  align-items: center;\n  z-index: 10000;\n}\n#alert-modal.open { display: flex; }\n\n#alert-form {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  background: var(--panel);\n  padding: 16px;\n  border-radius: 20px;\n  box-shadow: 0 20px 40px rgba(0, 0, 0, .8);\n  border: 1px solid var(--panel-border);\n  user-select: none;\n  -webkit-user-select: none;\n}\n#alert-top { display: flex; align-items: center; gap: 8px; }\n#alert-top .ic { font-size: 1.5rem; color: var(--muted); }\n\n#alert-display {\n  flex: 1;\n  height: 44px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: var(--display-bg);\n  border: 1px solid var(--display-border);\n  border-radius: 40px;\n  color: #fff;\n  font-size: 1.3rem;\n  font-weight: 500;\n  letter-spacing: .5px;\n  white-space: nowrap;\n  overflow: hidden;\n  transition: border-color .2s;\n}\n#alert-prev { text-align: center; font-size: .85rem; color: var(--muted); }\n#alert-prev:empty { display: none; }\n#alert-display.empty { color: var(--stale); font-size: .9rem; font-weight: 400; }\n#alert-display.flash { border-color: #888; }\n\n#keypad {\n  display: grid;\n  grid-template-columns: repeat(3, 56px);\n  grid-auto-rows: 40px;\n  gap: 8px;\n}\n#keypad button {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: var(--key-bg);\n  color: var(--key-text);\n  border: 1px solid var(--key-border);\n  border-radius: 12px;\n  font-weight: 500;\n  font-size: 1.2rem;\n  transition: background .12s;\n  touch-action: manipulation;\n}\n#keypad button:active { background: var(--key-active); }\n#keypad .ic { font-size: 1.3rem; }\n#keypad .key-del { background: var(--key-del-bg); color: var(--key-del-text); }\n#keypad .key-enter { background: var(--enter-bg); color: var(--enter-text); border: none; }\n#keypad .key-enter:active { background: #e0e0e0; }\n\n/* Responsive price size */\n@media (max-width: 1900px) { #price { font-size: 18em; } }\n@media (max-width: 1700px) { #price { font-size: 16em; } }\n@media (max-width: 1400px) { #price { font-size: 14em; } }\n@media (max-width: 1200px) { #price { font-size: 12em; } }\n@media (max-width: 900px)  { #price { font-size: 10em; } }\n@media (max-width: 700px)  { #price { font-size: 8em; } }\n@media (max-width: 500px)  { #price { font-size: 6em; } }\n<\/style>\n<\/head>\n<body>\n\n<div id=\"landscape-message\" role=\"status\">\n  <i class=\"ic\" data-i=\"screen_rotation\"><\/i>\n  <p>Please rotate your device<\/p>\n<\/div>\n\n<div id=\"alert-modal\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Set target price\">\n  <div id=\"alert-form\">\n    <div id=\"alert-top\">\n      <i class=\"ic\" data-i=\"notifications_active\"><\/i>\n      <div id=\"alert-display\" class=\"empty\">target price<\/div>\n    <\/div>\n    <div id=\"alert-prev\"><\/div>\n    <div id=\"keypad\"><\/div>\n  <\/div>\n<\/div>\n\n<div id=\"price-container\">\n  <div id=\"title-container\">\n    <button id=\"alert-icon\" class=\"ic\" type=\"button\" aria-label=\"Set price alert\" aria-pressed=\"false\"><\/button>\n    <div id=\"title\">BITCOIN PRICE<\/div>\n    <button id=\"battery-header\" type=\"button\" aria-label=\"Refresh price\">\n      <span id=\"battery-level\"><\/span>\n    <\/button>\n  <\/div>\n\n  <div id=\"price\"><\/div>\n\n  <div id=\"change-info\">\n    <span class=\"change-label\">24H CHANGE<\/span>\n    <span id=\"change\" class=\"change-text\"><\/span>\n    <i id=\"change-icon\" class=\"ic change-icon\"><\/i>\n  <\/div>\n<\/div>\n\n<script>\n(function () {\n  'use strict';\n\n  /* ---------- Configuration ---------- */\n  const CONFIG = {\n    API_URL: 'https://api.hyperliquid.xyz/info',\n    SYMBOL: 'BTC',\n    // prevDayPx from Hyperliquid is the reference price of the previous day, not a rolling 24h open.\n    REQUEST_TIMEOUT_MS: 4000,\n    REFRESH_MS: 5000,\n    STALE_AFTER_MS: 15000,\n    SUCCESS_TO_RECOVER: 2,       // successful fetches needed before leaving stale state\n    ALERT_TOLERANCE: 50,         // USD band around the target that counts as \"reached\"\n    MAX_DIGITS: 7,\n    LONG_PRESS_MS: 3000,\n    ALARM_REPEATS: 3,\n    ALARM_GAP_MS: 1500,\n    ALARM_VISUAL_MS: 7000,       // how long the price pulses on alert (sound timing is separate)\n    CHIME_NOTES: [[784, 0.5, 0.1, 0], [1046, 0.7, 0.15, 0.1], [1318, 0.9, 0.2, 0.2]],\n    KEYS: { data: 'bitcoinData', alert: 'bitcoinAlertPrice' },\n    COLORS: { up: '#4CAF50', down: '#F44336', flat: '#E0E0E0' }\n  };\n\n  const ICONS = {\n    notifications_none: 'M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z',\n    notifications_active: 'M7.58 4.08L6.15 2.65C3.75 4.48 2.17 7.3 2.01 10.5h2c.15-2.65 1.51-4.97 3.57-6.42zm12.41 6.42h2c-.16-3.2-1.74-6.02-4.14-7.85l-1.43 1.43c2.05 1.45 3.41 3.77 3.57 6.42zM18 11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2v-5zm-6 11c.14 0 .27-.01.4-.04.65-.14 1.18-.58 1.44-1.18.1-.24.15-.5.15-.78h-4c.01 1.1.9 2 2.01 2z',\n    trending_up: 'M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z',\n    trending_down: 'M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z',\n    trending_flat: 'M22 12l-4-4v3H3v2h15v3z',\n    cloud_off: 'M19.35 10.04C18.67 6.59 15.64 4 12 4c-1.48 0-2.85.43-4.01 1.17l1.46 1.46C10.21 6.23 11.08 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3 0 1.13-.64 2.11-1.56 2.62l1.45 1.45C23.16 18.16 24 16.68 24 15c0-2.64-2.05-4.78-4.65-4.96zM3 5.27l2.75 2.74C2.56 8.15 0 10.77 0 14c0 3.31 2.69 6 6 6h11.73l2 2L21 20.73 4.27 4 3 5.27zM7.73 10l8 8H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h1.73z',\n    error: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z',\n    backspace: 'M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z',\n    check: 'M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',\n    screen_rotation: 'M16.48 2.52c3.27 1.55 5.61 4.72 5.97 8.48h1.5C23.44 4.84 18.29 0 12 0l-.66.03 3.81 3.81 1.33-1.32zm-6.25-.77c-.59-.59-1.54-.59-2.12 0L1.75 8.11c-.59.59-.59 1.54 0 2.12l12.02 12.02c.59.59 1.54.59 2.12 0l6.36-6.36c.59-.59.59-1.54 0-2.12L10.23 1.75zm4.6 19.44L2.81 9.17l6.36-6.36 12.02 12.02-6.36 6.36zm-7.31.29C4.25 19.94 1.91 16.76 1.55 13H.05C.56 19.16 5.71 24 12 24l.66-.03-3.81-3.81-1.33 1.32z'\n  };\n\n  /* ---------- DOM refs ---------- */\n  const $ = id => document.getElementById(id);\n  const priceEl = $('price');\n  const changeEl = $('change');\n  const changeIcon = $('change-icon');\n  const alertIcon = $('alert-icon');\n  const alertModal = $('alert-modal');\n  const display = $('alert-display');\n  const prevEl = $('alert-prev');\n  const keypad = $('keypad');\n  const batteryLevelEl = $('battery-level');\n  const batteryButton = $('battery-header');\n\n  /* ---------- State (single source of truth) ---------- */\n  const state = {\n    price: 0,            // value currently shown\n    change: NaN,         // 24h change % currently shown\n    alertDir: null,      // 'up' or 'down', resolved on the first live price after setting\n    lastLive: 0,         // timestamp of last live data (live fetch or cache)\n    lastError: null,     // last fetch error message, null when healthy\n    stale: false,\n    recoverCount: 0,\n    inFlight: null,      // AbortController of the running request\n    refreshId: null,\n    active: false,       // true while live refresh is running\n    portrait: null,\n    wakeLock: null,\n    entry: '',\n    alertPrice: null,\n    alertTriggered: false,\n    alarmTimers: [],\n    visualTimer: null,\n    flashTimer: null,\n    pressTimer: null,\n    pressFired: false,\n    audioCtx: null\n  };\n\n  /* ---------- Helpers ---------- */\n  function setIcon(el, name) {\n    el.innerHTML = '<svg viewBox=\"0 0 24 24\"><path d=\"' + ICONS[name] + '\"/><\/svg>';\n  }\n\n  // The sandboxed frame has no storage of its own. Reads come from a snapshot\n  // the parent injects; writes are posted back to the parent, which stores them.\n  const BOOT = /*__BOOT__*/null;\n  const store = {\n    get(k) { return BOOT && BOOT[k] !== undefined ? BOOT[k] : null; },\n    set(k, v) { try { parent.postMessage({ type: 'btc-store', key: k, value: String(v) }, '*'); } catch (_) {} },\n    del(k) { try { parent.postMessage({ type: 'btc-store', key: k, value: null }, '*'); } catch (_) {} }\n  };\n\n  const fmt = n => Math.round(n).toLocaleString('en-US');\n\n  /* ---------- Status (one function decides stale state) ---------- */\n  // Returns true if the stale flag changed.\n  function evaluateStale() {\n    const expired = Date.now() - state.lastLive > CONFIG.STALE_AFTER_MS;\n    const offline = !navigator.onLine;\n    const recovering = state.stale && state.recoverCount < CONFIG.SUCCESS_TO_RECOVER;\n    const next = offline || expired || recovering;\n    if (next === state.stale) return false;\n    if (!next) state.recoverCount = 0;\n    state.stale = next;\n    return true;\n  }\n\n  /* ---------- Rendering (one function paints everything) ---------- */\n  function render() {\n    const offline = !navigator.onLine;\n\n    priceEl.textContent = state.price > 0 ? fmt(state.price) : '---';\n    priceEl.classList.toggle('stale', state.stale);\n\n    if (state.price > 0 && Number.isFinite(state.change)) {\n      const c = state.change;\n      changeEl.textContent = c.toFixed(2) + '%';\n      changeEl.style.color = c > 0 ? CONFIG.COLORS.up : (c < 0 ? CONFIG.COLORS.down : CONFIG.COLORS.flat);\n      setIcon(changeIcon, c > 0 ? 'trending_up' : (c < 0 ? 'trending_down' : 'trending_flat'));\n    } else {\n      changeEl.textContent = '--%';\n      changeEl.style.color = CONFIG.COLORS.flat;\n      setIcon(changeIcon, 'trending_flat');\n    }\n\n    if (offline) setIcon(changeIcon, 'cloud_off');\n    else if (state.lastError) setIcon(changeIcon, 'error');\n\n    const pending = state.alertPrice !== null && !state.alertTriggered;\n    setIcon(alertIcon, state.alertPrice !== null ? 'notifications_active' : 'notifications_none');\n    alertIcon.classList.toggle('active', pending);\n    alertIcon.classList.toggle('fired', state.alertTriggered);\n    alertIcon.setAttribute('aria-pressed', String(pending));\n  }\n\n  /* ---------- Audio ---------- */\n  function unlockAudio() {\n    try {\n      state.audioCtx = state.audioCtx || new (window.AudioContext || window.webkitAudioContext)();\n      if (state.audioCtx.state === 'suspended') state.audioCtx.resume();\n    } catch (_) {}\n  }\n\n  function playChime() {\n    const ctx = state.audioCtx;\n    if (!ctx) return;\n    const t0 = ctx.currentTime;\n    CONFIG.CHIME_NOTES.forEach(([freq, dur, vol, delay]) => {\n      const osc = ctx.createOscillator();\n      const gain = ctx.createGain();\n      osc.connect(gain);\n      gain.connect(ctx.destination);\n      osc.type = 'sine';\n      osc.frequency.value = freq;\n      const t = t0 + delay;\n      gain.gain.setValueAtTime(vol, t);\n      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);\n      osc.start(t);\n      osc.stop(t + dur);\n    });\n  }\n\n  /* ---------- Alert logic ---------- */\n  function clearAlarmTimers() {\n    state.alarmTimers.forEach(clearTimeout);\n    state.alarmTimers = [];\n  }\n\n  function clearVisual() {\n    clearTimeout(state.visualTimer);\n    state.visualTimer = null;\n    priceEl.classList.remove('alarm');\n  }\n\n  function fireAlert() {\n    state.alertTriggered = true;\n    clearAlarmTimers();\n    clearVisual();\n    priceEl.classList.add('alarm');\n    state.visualTimer = setTimeout(() => {\n      priceEl.classList.remove('alarm');\n      state.visualTimer = null;\n    }, CONFIG.ALARM_VISUAL_MS);\n    for (let i = 0; i < CONFIG.ALARM_REPEATS; i++) {\n      state.alarmTimers.push(setTimeout(playChime, i * CONFIG.ALARM_GAP_MS));\n    }\n    try { parent.postMessage({ type: 'btc-alert', price: state.alertPrice }, '*'); } catch (_) {}\n    saveAlert();\n  }\n\n  // The direction is fixed on the first live price after the alert is set:\n  // target above the price means \"fire when price rises to target\", and vice versa.\n  // If the target is already reached at that point, the alert fires immediately.\n  function checkAlert(price) {\n    if (state.alertPrice === null || state.alertTriggered || !(price > 0)) return;\n    const target = state.alertPrice;\n    if (state.alertDir === null) { state.alertDir = target >= price ? 'up' : 'down'; saveAlert(); }\n    const reached = state.alertDir === 'up'\n      ? price >= target - CONFIG.ALERT_TOLERANCE\n      : price <= target + CONFIG.ALERT_TOLERANCE;\n    if (reached) fireAlert();\n  }\n\n  function saveAlert() {\n    if (state.alertPrice === null) store.del(CONFIG.KEYS.alert);\n    else store.set(CONFIG.KEYS.alert, JSON.stringify({ price: state.alertPrice, fired: state.alertTriggered, dir: state.alertDir }));\n  }\n\n  function loadAlert() {\n    let saved = null;\n    try { saved = JSON.parse(store.get(CONFIG.KEYS.alert)); } catch (_) {}\n    if (typeof saved === 'number') saved = { price: saved, fired: false };\n    if (saved && saved.price > 0) {\n      state.alertPrice = saved.price;\n      state.alertTriggered = !!saved.fired;\n      state.alertDir = saved.dir === 'up' || saved.dir === 'down' ? saved.dir : null;\n    }\n  }\n\n  function setAlert(price) {\n    clearAlarmTimers();              // a new alert supersedes a ringing one\n    clearVisual();\n    state.alertPrice = price;\n    state.alertTriggered = false;\n    state.alertDir = null;\n    saveAlert();\n    if (!state.stale) checkAlert(state.price);\n    render();\n  }\n\n  function resetAlert() {\n    clearAlarmTimers();\n    clearVisual();\n    state.alertPrice = null;\n    state.alertTriggered = false;\n    state.alertDir = null;\n    saveAlert();\n    render();\n  }\n\n  /* ---------- Keypad / modal ---------- */\n  function renderEntry() {\n    display.textContent = state.entry ? Number(state.entry).toLocaleString('en-US') : 'target price';\n    display.classList.toggle('empty', !state.entry);\n  }\n\n  function openModal() {\n    state.entry = '';\n    renderEntry();\n    prevEl.textContent = state.alertPrice !== null ? 'Previous: ' + state.alertPrice.toLocaleString('en-US') : '';\n    alertModal.classList.add('open');\n  }\n\n  function closeModal() {\n    alertModal.classList.remove('open');\n    state.entry = '';\n    renderEntry();\n  }\n\n  function flashDisplay() {\n    clearTimeout(state.flashTimer);\n    display.classList.add('flash');\n    state.flashTimer = setTimeout(() => display.classList.remove('flash'), 300);\n  }\n\n  function pressKey(k) {\n    if (k === 'enter') {\n      const price = parseInt(state.entry, 10);\n      if (price > 0) {\n        setAlert(price);\n        closeModal();\n      } else {\n        flashDisplay();\n      }\n      return;\n    }\n    if (k === 'del') {\n      state.entry = state.entry.slice(0, -1);\n    } else if (state.entry.length < CONFIG.MAX_DIGITS && !(state.entry === '' && k === '0')) {\n      state.entry += k;\n    }\n    renderEntry();\n  }\n\n  function buildKeypad() {\n    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'enter'];\n    keypad.innerHTML = keys.map(k => {\n      let cls = '', inner = k;\n      if (k === 'del') { cls = ' class=\"key-del\"'; inner = '<i class=\"ic\" data-i=\"backspace\"><\/i>'; }\n      if (k === 'enter') { cls = ' class=\"key-enter\"'; inner = '<i class=\"ic\" data-i=\"check\"><\/i>'; }\n      const label = k === 'del' ? 'Delete' : k === 'enter' ? 'Confirm' : k;\n      return '<button type=\"button\" data-k=\"' + k + '\" aria-label=\"' + label + '\"' + cls + '>' + inner + '<\/button>';\n    }).join('');\n  }\n\n  /* ---------- Data ---------- */\n  function loadCache() {\n    let saved = null;\n    try { saved = JSON.parse(store.get(CONFIG.KEYS.data)); } catch (_) {}\n    if (saved && saved.price > 0) {\n      state.price = saved.price;\n      state.change = saved.change;\n      state.lastLive = saved.ts || 0;\n    }\n  }\n\n  function saveCache(price, change) {\n    store.set(CONFIG.KEYS.data, JSON.stringify({ price, change, ts: Date.now() }));\n  }\n\n  async function fetchBtc(signal) {\n    const res = await fetch(CONFIG.API_URL, {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({ type: 'metaAndAssetCtxs' }),\n      signal,\n      cache: 'no-store'\n    });\n    if (!res.ok) throw new Error('HTTP ' + res.status);\n    const json = await res.json();\n    const universe = json && json[0] && json[0].universe;\n    const ctxs = json && json[1];\n    if (!Array.isArray(universe) || !Array.isArray(ctxs)) throw new Error('bad response');\n    const idx = universe.findIndex(x => x.name === CONFIG.SYMBOL);\n    if (idx < 0 || !ctxs[idx]) throw new Error(CONFIG.SYMBOL + ' not found');\n    const item = ctxs[idx];\n    const price = parseFloat(item.midPx || item.markPx);\n    const open = parseFloat(item.prevDayPx);\n    if (!(price > 0)) throw new Error('invalid price');\n    const change = open > 0 ? ((price - open) / open) * 100 : 0;\n    return { price, change };\n  }\n\n  function onLiveData({ price, change }) {\n    if (state.stale) state.recoverCount++;\n    state.lastLive = Date.now();\n    state.lastError = null;\n    state.price = price;\n    state.change = change;\n    checkAlert(price);\n    saveCache(price, change);\n    evaluateStale();\n    render();\n  }\n\n  async function refreshNow() {\n    if (state.inFlight) return;\n\n    if (!navigator.onLine) {\n      evaluateStale();\n      render();\n      return;\n    }\n\n    const controller = new AbortController();\n    state.inFlight = controller;\n    const timer = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT_MS);\n    try {\n      const data = await fetchBtc(controller.signal);\n      if (state.inFlight !== controller) return;   // stopped while waiting\n      onLiveData(data);\n    } catch (err) {\n      if (state.inFlight !== controller) return;\n      state.lastError = err.name === 'AbortError' ? 'timeout' : err.message;\n      state.recoverCount = 0;\n      console.warn('BTC feed:', err);\n      evaluateStale();\n      render();\n    } finally {\n      clearTimeout(timer);\n      if (state.inFlight === controller) state.inFlight = null;\n    }\n  }\n\n  /* ---------- Lifecycle: run only in landscape and while visible ---------- */\n  async function requestWakeLock() {\n    if (!('wakeLock' in navigator)) return;\n    try {\n      const lock = await navigator.wakeLock.request('screen');\n      if (!state.active || document.visibilityState !== 'visible') {\n        lock.release();\n        return;\n      }\n      releaseWakeLock();\n      state.wakeLock = lock;\n    } catch (_) {}\n  }\n\n  function releaseWakeLock() {\n    if (state.wakeLock) {\n      state.wakeLock.release();\n      state.wakeLock = null;\n    }\n  }\n\n  function start() {\n    state.active = true;\n    refreshNow();\n    clearInterval(state.refreshId);\n    state.refreshId = setInterval(refreshNow, CONFIG.REFRESH_MS);\n    requestWakeLock();\n  }\n\n  function stop() {\n    state.active = false;\n    clearInterval(state.refreshId);\n    state.refreshId = null;\n    if (state.inFlight) {\n      state.inFlight.abort();\n      state.inFlight = null;\n    }\n    releaseWakeLock();\n  }\n\n  function sync() {\n    const shouldRun = !state.portrait && document.visibilityState === 'visible';\n    if (shouldRun && !state.active) start();\n    else if (!shouldRun && state.active) stop();\n  }\n\n  function applyOrientation() {\n    const portrait = window.innerHeight > window.innerWidth;\n    if (portrait === state.portrait) return;\n    state.portrait = portrait;\n    document.body.classList.toggle('portrait', portrait);\n    if (portrait) closeModal();\n    sync();\n  }\n\n  /* ---------- Battery (event-driven, no polling) ---------- */\n  async function initBattery() {\n    if (!navigator.getBattery) {\n      batteryLevelEl.textContent = 'N/A';\n      return;\n    }\n    try {\n      const battery = await navigator.getBattery();\n      const paint = () => {\n        const level = Math.round(battery.level * 100);\n        batteryLevelEl.textContent = level;\n        batteryLevelEl.classList.toggle('low-battery', level < 30);\n      };\n      paint();\n      battery.addEventListener('levelchange', paint);\n      battery.addEventListener('chargingchange', paint);\n    } catch (_) {\n      batteryLevelEl.textContent = 'N/A';\n    }\n  }\n\n  /* ---------- Events ---------- */\n  function bindEvents() {\n    const cancelPress = () => {\n      clearTimeout(state.pressTimer);\n      state.pressTimer = null;\n    };\n    alertIcon.addEventListener('pointerdown', () => {\n      state.pressFired = false;\n      cancelPress();\n      if (state.alertPrice === null) return;\n      state.pressTimer = setTimeout(() => {\n        state.pressTimer = null;\n        state.pressFired = true;\n        openModal();\n      }, CONFIG.LONG_PRESS_MS);\n    });\n    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => alertIcon.addEventListener(ev, cancelPress));\n    alertIcon.addEventListener('contextmenu', e => e.preventDefault());\n\n    alertIcon.addEventListener('click', () => {\n      if (state.pressFired) { state.pressFired = false; return; }\n      if (state.alertPrice !== null) resetAlert();   // clear a pending or fired alert\n      else openModal();                              // no alert set: open entry\n    });\n\n    // Browsers only allow audio after a user gesture; unlock it on the first one anywhere on the page.\n    ['pointerdown', 'keydown', 'touchend'].forEach(ev =>\n      document.addEventListener(ev, unlockAudio, { passive: true }));\n\n    batteryButton.addEventListener('click', refreshNow);\n\n    keypad.addEventListener('click', e => {\n      const b = e.target.closest('button');\n      if (b) pressKey(b.dataset.k);\n    });\n\n    alertModal.addEventListener('click', e => {\n      if (e.target === alertModal) closeModal();\n    });\n\n    document.addEventListener('keydown', e => {\n      if (!alertModal.classList.contains('open')) return;\n      if (e.key === 'Escape') closeModal();\n      else if (/^\\d$/.test(e.key)) pressKey(e.key);\n      else if (e.key === 'Backspace') pressKey('del');\n      else if (e.key === 'Enter') pressKey('enter');\n    });\n\n    window.addEventListener('online', () => {\n      evaluateStale();\n      render();\n      refreshNow();\n    });\n    window.addEventListener('offline', () => {\n      evaluateStale();\n      render();\n    });\n\n    document.addEventListener('visibilitychange', sync);\n    window.addEventListener('resize', applyOrientation);\n  }\n\n  /* ---------- Init ---------- */\n  function init() {\n    buildKeypad();\n    document.querySelectorAll('[data-i]').forEach(el => setIcon(el, el.dataset.i));\n\n    loadCache();\n    loadAlert();\n\n    bindEvents();\n    applyOrientation();\n    evaluateStale();\n    render();\n    initBattery();\n\n    setInterval(() => {\n      if (evaluateStale()) render();\n    }, 1000);\n  }\n\n  init();\n})();\n<\/script>\n<\/body>\n<\/html>\n";
 
 const PRICES_ITEM = $("menuPrices").innerHTML;
 const MAIN_ITEM = `<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg><span>Home page</span>`;
@@ -1475,7 +1477,7 @@ async function getBackupDir(){
 async function backupWallets(){
   if(!S.wallets.length){ toast("Nothing to back up"); return; }
   const text = JSON.stringify({
-    app: "position-monitor", version: 3, createdAt: new Date().toISOString(),
+    app: "wallet-monitor", version: 4, createdAt: new Date().toISOString(),
     wallets: S.wallets, hidden: S.hidden, alerts: S.alerts, favs: S.favs, cfg: S.cfg, tg: {chat: S.tg.chat}
   }, null, 2);
   const d = new Date(), p = n => String(n).padStart(2, "0");
@@ -1964,23 +1966,6 @@ $("menuBtc").onclick = () => {
 document.addEventListener("fullscreenchange", () => {
   if(!document.fullscreenElement && S.screen === "btclive") history.back();
 });
-(() => {
-  const evs = ["click", "keydown", "pointerup", "touchend"];
-  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-  const go = () => {
-    if(isFs()) return;
-    try{
-      const el = document.documentElement;
-      const req = el.requestFullscreen || el.webkitRequestFullscreen;
-      if(req){
-        const p = req.call(el);
-        if(p && p.catch) p.catch(() => {});
-      }
-    }catch(err){}
-  };
-  evs.forEach(ev => document.addEventListener(ev, go, true));
-  window.addEventListener("message", e => { if(typeof e.data === "string" && e.data.endsWith("-tap")) go(); });
-})();
 
 let orientMode = null;
 function syncOrientation(){
@@ -1997,41 +1982,56 @@ const BTC_KEY = "bitcoinAlertPrice";
 const BTC_TOLERANCE = 50;
 let btcBusy = false;
 
+/* BTC Live values live in the shared IndexedDB store. An in-memory copy keeps
+   reads synchronous; the embedded iframe receives that copy as its snapshot
+   and posts its own writes back to the parent. */
+const BTC_STORE_KEYS = ["bitcoinData", "bitcoinAlertPrice"];
+const btcMem = {};
+
+async function loadBtcStore(){
+  for(const k of BTC_STORE_KEYS){
+    let v = null;
+    try{ v = await Store.get("btc_" + k); }catch(e){}
+    if(v == null){
+      try{
+        const legacy = localStorage.getItem(k);
+        if(legacy != null){
+          v = legacy;
+          await Store.set("btc_" + k, v);
+          localStorage.removeItem(k);
+        }
+      }catch(e){}
+    }
+    if(typeof v === "string") btcMem[k] = v;
+  }
+}
+
+function btcPutValue(k, v){
+  if(v === null || v === undefined){
+    delete btcMem[k];
+    Store.del("btc_" + k).catch(() => {});
+  }else{
+    btcMem[k] = String(v);
+    Store.set("btc_" + k, btcMem[k]).catch(() => {});
+  }
+}
+
 function btcRead(){
   try{
-    let v = JSON.parse(localStorage.getItem(BTC_KEY));
+    let v = JSON.parse(btcMem[BTC_KEY]);
     if(typeof v === "number") v = {price: v, fired: false};
     return v && v.price > 0 ? v : null;
   }catch(e){ return null; }
 }
 function btcWrite(v){
-  try{ localStorage.setItem(BTC_KEY, JSON.stringify(v)); }catch(e){}
+  btcPutValue(BTC_KEY, JSON.stringify(v));
 }
 
-const BTC_STORE_KEYS = ["bitcoinData", "bitcoinAlertPrice"];
 function btcSrcdoc(){
-  let boot = {};
-  try{
-    boot = {};
-    BTC_STORE_KEYS.forEach(k => { boot[k] = localStorage.getItem(k); });
-  }catch(err){}
+  const boot = {};
+  BTC_STORE_KEYS.forEach(k => { boot[k] = btcMem[k] ?? null; });
   const json = JSON.stringify(boot).replace(/<\//g, "<\\/");
   return BTC_HTML.replace("/*__BOOT__*/null", () => json);
-}
-
-function btcAlertFired(target, bar){
-  const txt = Number(target).toLocaleString("en-US");
-  if(bar){
-    Beep.play();
-    S.alertQueue.push({btc: txt});
-    nextAlert();
-  }
-  if(S.cfg.tg){
-    Api.tgSend(`\u{1F514} Bitcoin has reached the price set by the user: ${txt}`).then(ok => {
-      if(ok === null) toast("Telegram chat is not set");
-      else if(!ok) toast("Telegram message failed");
-    });
-  }
 }
 
 async function btcTick(){
@@ -2080,10 +2080,7 @@ window.addEventListener("message", e => {
   if(!d) return;
   if(d.type === "btc-alert" && d.price > 0) btcAlertFired(d.price, false);
   else if(d.type === "btc-store" && BTC_STORE_KEYS.includes(d.key)){
-    try{
-      if(d.value === null) localStorage.removeItem(d.key);
-      else localStorage.setItem(d.key, String(d.value));
-    }catch(err){}
+    btcPutValue(d.key, d.value === null ? null : String(d.value));
   }
 });
 $("menuWallets").onclick = () => {
@@ -2488,7 +2485,7 @@ function moreView(){
     ${switchRow("real", "Real move", "Move shown multiplied by leverage")}
     ${switchRow("hideOld", "Hide positions older than 30 days", "Main screen only, unknown start included")}
     ${chipRow("refreshMin", "Auto refresh", "Interval for refreshing all wallets", REFRESH_OPTS, o => o + "m")}
-    ${chipRow("alertSec", "Alert backup check", "How often alert wallets are checked", ALERT_OPTS, fmtSec)}
+    ${chipRow("alertSec", "Alert check interval", "How often alert wallets are checked", ALERT_OPTS, fmtSec)}
   </div>
   <div class="actions-mask more-mask"></div>
   <div class="bk-row">
@@ -2707,8 +2704,6 @@ $("list").addEventListener("pointerup", () => {
   })
 );
 
-document.addEventListener("touchmove", cancelLongPress, {passive: true});
-document.addEventListener("touchstart", e => { if(e.touches.length > 1) cancelLongPress(); }, {passive: true});
 document.addEventListener("scroll", cancelLongPress, {passive: true});
 
 $("list").addEventListener("click", e => {
@@ -2731,7 +2726,6 @@ function flushTelegram(){
   saveTelegram();
 }
 window.addEventListener("pagehide", flushTelegram);
-document.addEventListener("visibilitychange", () => { if(document.hidden) flushTelegram(); });
 
 const actions = {
   backup: backupWallets, restore: () => show("restoreOverlay", true),
@@ -2767,12 +2761,15 @@ $("sortBtn").onclick = () => {
   render();
 };
 
-/* Pull down on an open address to refresh that address */
+/* Touch handling: cancel long-press on movement or multi-touch, and pull down
+   on an open address to refresh it. */
 let pullStartY = null;
 document.addEventListener("touchstart", e => {
+  if(e.touches.length > 1) cancelLongPress();
   pullStartY = (S.screen === "list" && S.selected && window.scrollY <= 0) ? e.touches[0].clientY : null;
 }, {passive: true});
 document.addEventListener("touchmove", e => {
+  cancelLongPress();
   if(pullStartY === null) return;
   if(e.touches[0].clientY - pullStartY > PULL_REFRESH_PX){
     const a = S.selected;
@@ -2785,7 +2782,7 @@ document.addEventListener("touchmove", e => {
 );
 
 document.addEventListener("visibilitychange", () => {
-  if(document.hidden) return;
+  if(document.hidden){ flushTelegram(); return; }
   keepAwake();
   pollAlerts();
   if(Date.now() - (S.lastRefresh || 0) > refreshMs()) refreshAll();
@@ -2815,6 +2812,7 @@ async function init(){
   }
   history.replaceState({...st, screen: S.screen, from: st.from || "main", sel: S.selected || null}, "");
   await Store.load();
+  await loadBtcStore();
   scheduleTimers();
   render();
   keepAwake();
